@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/cantonese_agent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:agent}
+    password: ${DB_PASSWORD:agent123}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8

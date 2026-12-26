@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: cantonese-agent-mysql
+    environment:
+      MYSQL_DATABASE: cantonese_agent
+      MYSQL_USER: agent
+      MYSQL_PASSWORD: agent123
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+      - "3306:3306"
+    volumes:
+      - agent_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  agent_mysql_data:
